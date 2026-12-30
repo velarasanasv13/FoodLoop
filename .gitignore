@@ -1,0 +1,21 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+target/
+uploads/
+*.zip
+
+# Environment & secrets (never commit real credentials)
+.env
+.env.local
+.env.*.local
+foodloop-frontend/.env
+foodloop-backend/.env
+
+# Logs & OS/IDE files
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
