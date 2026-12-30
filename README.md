@@ -8,6 +8,7 @@ This repository hosts both the **React + Vite frontend** and the **Java 17 + Spr
 
 ## Table of Contents
 
+- [Screenshots](#screenshots)
 - [Key Features](#key-features)
 - [System Architecture](#system-architecture)
 - [Repository Structure](#repository-structure)
@@ -25,6 +26,56 @@ This repository hosts both the **React + Vite frontend** and the **Java 17 + Spr
 - [Testing & Verification](#testing--verification)
 - [Production Deployment Checklist](#production-deployment-checklist)
 - [Troubleshooting](#troubleshooting)
+
+---
+
+## Screenshots
+
+### Home & Landing Experience
+
+![FoodLoop Home Hero](docs/screenshots/01-home.png)
+
+![FoodLoop Hero Carousel Showcase](docs/screenshots/01b-home-showcase.png)
+
+### Public Pages
+
+| How It Works | About Us |
+| :---: | :---: |
+| ![How It Works](docs/screenshots/02-how-it-works.png) | ![About Us](docs/screenshots/03-about.png) |
+
+### Authentication
+
+| Sign In (Static Left Panel) | Role-Aware Registration |
+| :---: | :---: |
+| ![Login Page](docs/screenshots/04-login.png) | ![Register Page](docs/screenshots/05-register.png) |
+
+### Admin Console
+
+![Admin Dashboard](docs/screenshots/06-admin-dashboard.png)
+
+| NGO Verification Queue | Reports & Analytics |
+| :---: | :---: |
+| ![Admin NGO Verification](docs/screenshots/07-admin-ngo-verification.png) | ![Admin Reports and Analytics](docs/screenshots/08-admin-reports.png) |
+
+### Donor Workspace
+
+![Donor Dashboard](docs/screenshots/09-donor-dashboard.png)
+
+| My Donations | Create Food Donation |
+| :---: | :---: |
+| ![Donor My Donations](docs/screenshots/10-donor-my-donations.png) | ![Donor Create Donation](docs/screenshots/11-donor-create-donation.png) |
+
+### NGO Distribution Hub
+
+| Browse Surplus Donations | My Food Requests |
+| :---: | :---: |
+| ![NGO Browse Donations](docs/screenshots/12-ngo-browse-donations.png) | ![NGO Requests](docs/screenshots/13-ngo-requests.png) |
+
+### Volunteer Delivery Hub
+
+| Volunteer Dashboard | Available Delivery Tasks |
+| :---: | :---: |
+| ![Volunteer Dashboard](docs/screenshots/14-volunteer-dashboard.png) | ![Volunteer Available Tasks](docs/screenshots/15-volunteer-tasks.png) |
 
 ---
 
@@ -61,6 +112,8 @@ Using a same-origin reverse proxy (`/api` and `/uploads`) in both **Vite dev** a
 
 ```text
 FoodLoop/
+├── docs/
+│   └── screenshots/                # Application UI screenshots displayed in README
 ├── docker-compose.yml              # Full-stack Compose: PostgreSQL + Backend + Frontend
 ├── .gitignore                      # Excludes .env, node_modules, dist, target, uploads, *.zip
 ├── README.md                       # Detailed project documentation
