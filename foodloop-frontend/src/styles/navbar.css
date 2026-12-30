@@ -1,0 +1,114 @@
+/* ==========================================================================
+   FoodLoop 4.0 — Floating Capsule Navbar (Deep Ocean Navy & Royal Sapphire)
+   Exact same dynamic sliding-pill & scroll-progress functionality!
+   ========================================================================== */
+
+.navbar-outer {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 950;
+  pointer-events: none; padding: 0.85rem 1rem 0;
+  transition: padding 0.35s var(--fl-ease);
+}
+.navbar-outer.has-banner { padding-top: 0.55rem; }
+.navbar-outer.scrolled { padding: 0.55rem 0.9rem 0; }
+
+.navbar-island {
+  pointer-events: auto; width: min(100%, 1180px); margin-inline: auto;
+  height: 66px; padding: 0 0.85rem 0 1.1rem; border-radius: var(--fl-radius-pill);
+  background: rgba(10, 25, 47, 0.82); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(147, 197, 253, 0.24);
+  box-shadow: 0 14px 36px rgba(7, 20, 38, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  position: relative; overflow: visible;
+  transition: height 0.35s var(--fl-ease), background-color 0.35s var(--fl-ease), box-shadow 0.35s var(--fl-ease), border-color 0.35s var(--fl-ease);
+}
+
+.navbar-outer.scrolled .navbar-island {
+  height: 60px; background: rgba(7, 20, 38, 0.94);
+  border-color: rgba(96, 165, 250, 0.42);
+  box-shadow: 0 18px 46px rgba(5, 15, 30, 0.38), 0 0 28px rgba(37, 99, 235, 0.18);
+}
+
+.nav-scroll-track { position: absolute; left: 22px; right: 22px; bottom: 0; height: 2px; border-radius: 999px; overflow: hidden; pointer-events: none; }
+.nav-scroll-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #38bdf8, #fbbf24); border-radius: 999px; transform-origin: left; transition: width 0.08s linear; }
+
+.brand-logo { display: inline-flex; align-items: center; gap: 0.65rem; font-family: var(--fl-font-display); font-weight: 700; font-size: 1.28rem; letter-spacing: -0.03em; color: var(--fl-primary-deep); flex-shrink: 0; }
+.brand-logo-mark {
+  width: 38px; height: 38px; border-radius: 13px;
+  background: linear-gradient(135deg, #60a5fa 0%, #2563eb 55%, #1d4ed8 100%);
+  color: #ffffff; display: grid; place-items: center;
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.5s var(--fl-spring);
+}
+.brand-logo:hover .brand-logo-mark { transform: rotate(22deg) scale(1.1); }
+.brand-logo span.accent { color: var(--fl-primary); }
+
+.nav-links-morph {
+  position: relative; display: flex; align-items: center; gap: 0.2rem;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(147, 197, 253, 0.16);
+  padding: 0.26rem; border-radius: var(--fl-radius-pill);
+}
+
+.nav-sliding-pill {
+  position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: var(--fl-radius-pill);
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
+  transition: transform 0.38s var(--fl-spring), width 0.34s var(--fl-ease), opacity 0.22s ease;
+  z-index: 0; pointer-events: none;
+}
+
+.nav-link { position: relative; z-index: 1; padding: 0.46rem 1.02rem; border-radius: var(--fl-radius-pill); font-size: 0.89rem; font-weight: 500; color: rgba(219, 234, 254, 0.86); white-space: nowrap; transition: color 0.22s ease, transform 0.25s var(--fl-spring); }
+.nav-link:hover { color: #ffffff; transform: translateY(-1px); }
+.nav-link.active { color: #ffffff; font-weight: 600; }
+
+.nav-actions { display: flex; align-items: center; gap: 0.55rem; flex-shrink: 0; }
+.navbar-island .btn-ghost { color: rgba(224, 238, 255, 0.92); padding-inline: 0.9rem; }
+.navbar-island .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+.mobile-menu-btn {
+  display: none; width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid rgba(147, 197, 253, 0.32); background: rgba(255, 255, 255, 0.1);
+  color: #fff; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: transform 0.25s var(--fl-spring), background-color 0.2s ease;
+}
+.mobile-menu-btn:hover { background: rgba(37, 99, 235, 0.42); transform: scale(1.05); }
+
+.mobile-drawer {
+  pointer-events: auto; width: min(100%, 420px); margin: 0.65rem auto 0; padding: 1rem;
+  border-radius: 22px; background: rgba(9, 24, 46, 0.96); backdrop-filter: blur(24px);
+  border: 1px solid rgba(147, 197, 253, 0.24); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+  display: flex; flex-direction: column; gap: 0.4rem; animation: modalPop 0.28s var(--fl-spring) both;
+}
+.mobile-drawer .nav-link { padding: 0.78rem 1rem; border-radius: 14px; display: flex; align-items: center; justify-content: space-between; }
+.mobile-drawer .nav-link.active { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+.mobile-drawer-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.6rem; padding-top: 0.8rem; border-top: 1px solid rgba(147, 197, 253, 0.16); }
+
+@media (max-width: 980px) {
+  .nav-links-morph, .nav-actions { display: none; }
+  .mobile-menu-btn { display: inline-flex; }
+}
+@media (max-width: 480px) {
+  .navbar-outer { padding: 0.6rem 0.65rem 0; }
+  .navbar-island { height: 58px; padding: 0 0.6rem 0 0.85rem; }
+  .brand-logo { font-size: 1.15rem; }
+  .brand-logo-mark { width: 34px; height: 34px; border-radius: 11px; }
+  .mobile-drawer-actions { grid-template-columns: 1fr; }
+}
+
+.notif-wrap { position: relative; }
+.notif-btn { position: relative; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--fl-border-strong); background: #fff; color: var(--fl-primary-deep); display: grid; place-items: center; transition: all 0.22s ease; }
+.navbar-island .notif-btn { background: rgba(255, 255, 255, 0.1); border-color: rgba(147, 197, 253, 0.28); color: #fff; }
+.notif-btn:hover { background: var(--fl-accent); border-color: var(--fl-primary); color: var(--fl-primary-dark); }
+.notif-count { position: absolute; top: -3px; right: -3px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; background: linear-gradient(135deg, #f59e0b, #e11d48); color: #fff; font-size: 0.69rem; font-weight: 700; display: grid; place-items: center; border: 2px solid #fff; animation: pulseDot 2.1s infinite; }
+
+.notif-dropdown { position: absolute; right: 0; top: calc(100% + 12px); width: min(360px, calc(100vw - 1.5rem)); background: #fff; border: 1px solid var(--fl-border-strong); border-radius: var(--fl-radius-md); box-shadow: var(--fl-shadow-lg); overflow: hidden; z-index: 1100; animation: modalPop 0.22s var(--fl-ease) both; }
+.notif-head { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--fl-border); background: var(--fl-bg); }
+.notif-head h4 { font-size: 0.94rem; }
+.notif-list { max-height: 320px; overflow-y: auto; }
+.notif-item { width: 100%; border: none; background: #fff; text-align: left; padding: 0.88rem 1.1rem; border-bottom: 1px solid #edf2f9; display: flex; gap: 0.75rem; align-items: flex-start; }
+.notif-item:hover { background: var(--fl-bg); }
+.notif-item.unread { background: rgba(37, 99, 235, 0.06); }
+.notif-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fl-primary); margin-top: 0.45rem; flex-shrink: 0; }
+.notif-dot.read { background: #c5d4e8; }
+.notif-title { font-size: 0.87rem; font-weight: 700; color: var(--fl-text); margin-bottom: 0.15rem; }
+.notif-msg { font-size: 0.82rem; color: var(--fl-text-muted); line-height: 1.4; }
+.notif-time { font-size: 0.72rem; color: var(--fl-text-soft); margin-top: 0.25rem; font-family: var(--fl-font-mono); }
