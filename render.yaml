@@ -1,0 +1,70 @@
+# ==========================================================================
+# Render Blueprint — 24/7 FoodLoop Backend + Managed PostgreSQL
+# Deploy: Render Dashboard -> New -> Blueprint -> connect velarasanasv13/FoodLoop
+# Note: "starter" runs 24/7 with no sleeping. Switching to "free" will sleep
+#       after 15 minutes of inactivity and expire the free DB after 30 days.
+# ==========================================================================
+
+databases:
+  - name: foodloop-db
+    databaseName: foodloop
+    user: foodloop
+    plan: starter
+    region: singapore
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: foodloop-backend
+    runtime: docker
+    region: singapore
+    plan: starter
+    rootDir: foodloop-backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    autoDeploy: true
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: foodloop-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: foodloop-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: foodloop-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: foodloop-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: foodloop-db
+          property: password
+      - key: DDL_AUTO
+        value: update
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRATION_MS
+        value: "86400000"
+      - key: JWT_COOKIE_NAME
+        value: foodloop_session
+      - key: JWT_COOKIE_SECURE
+        value: "true"
+      - key: JWT_COOKIE_SAME_SITE
+        value: None
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: UPLOAD_DIR
+        value: /app/uploads
+      - key: ADMIN_SEED_ENABLED
+        value: "true"
+      - key: ADMIN_SEED_EMAIL
+        value: admin@foodloop.org
+      - key: ADMIN_SEED_PASSWORD
+        sync: false
+      - key: ADMIN_SEED_NAME
+        value: FoodLoop Administrator
