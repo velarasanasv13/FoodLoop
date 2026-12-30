@@ -1,0 +1,14 @@
+package com.foodloop.enums;
+
+public enum NotificationType {
+    REQUEST_CREATED,
+    REQUEST_APPROVED,
+    REQUEST_REJECTED,
+    REQUEST_CANCELLED,
+    DELIVERY_ASSIGNED,
+    DELIVERY_UPDATED,
+    RECEIPT_CONFIRMED,
+    NGO_VERIFIED,
+    NGO_REJECTED,
+    SYSTEM
+}
